@@ -63,15 +63,19 @@ func main() {
 				os.Exit(0)
 			}
 			// cfu
-			result, err := input(scanner, "Combien de CFU (1-30)")
-			if err != nil {
-				fmt.Print(err)
-				os.Exit(0)
-			}
-			cfu, err := strconv.Atoi(result)
-			if err != nil || cfu < 0 || cfu > 30 {
-				fmt.Println("CFU invalide reasseye!")
-				continue
+			var cfu int
+			for {
+				result, err = input(scanner, "Entrer votre cfu: ")
+				if err != nil {
+					fmt.Print(err)
+					os.Exit(0)
+				}
+				cfu, err = strconv.Atoi(result)
+				if err != nil || !(cfu >= 1 && cfu <= 30) {
+					fmt.Println("Il faut un entier entre 1 et 30")
+					continue
+				}
+				break
 			}
 			// vote
 			var note int
@@ -82,16 +86,15 @@ func main() {
 					os.Exit(0)
 				}
 				note, err = strconv.Atoi(result)
-				if err != nil || !( note >= 18 && note <= 30) {
+				if err != nil || !(note >= 18 && note <= 30) {
 					fmt.Println("il faut un entier entre 18-30")
 					continue
-				} else {
-					break
 				}
+				break
 			}
 			// validation de l'exame
-				libretto = append(libretto, addExam(name, cfu, note))
-				fmt.Printf("Exame de %v ajoute avec succes\n", name)
+			libretto = append(libretto, addExam(name, cfu, note))
+			fmt.Printf("Exame de %v ajoute avec succes\n", name)
 			continue
 		case 2:
 			for i, e := range libretto {
