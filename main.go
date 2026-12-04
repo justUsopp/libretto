@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 )
 
 type esame struct {
@@ -25,10 +26,9 @@ func input(scanner *bufio.Scanner, texte string) (string, error) {
 	return scanner.Text(), nil
 }
 
-func makeLode(e int) bool { return e == 30 }
+func askLode(e int) bool { return e == 30 }
 
-func addExam(nom string, cfu, note int) esame {
-	lode := makeLode(note)
+func addExam(nom string, cfu, note int, lode bool) esame {
 	return esame{Nome: nom, Cfu: cfu, Note: note, Lode: lode}
 }
 
@@ -85,7 +85,24 @@ func main() {
 			var note int
 			convtext(scanner, &note, "Entrer votre note: ", "il faut un entier entre 18-30", 18, 30)
 			// validation de l'exame
-			libretto = append(libretto, addExam(name, cfu, note))
+			var lode bool
+			if askLode(note) {
+				for {
+					fmt.Print("Lode? oui/non")
+					scanner.Scan()
+					switch strings.ToUpper(scanner.Text()) {
+					case "OUI":
+						lode = true
+						break
+					case "NON":
+						lode = false
+						break
+					default:
+						fmt.Println("Repons par oui ou par non")
+					}
+				}
+			}
+			libretto = append(libretto, addExam(name, cfu, note, lode))
 			fmt.Printf("Exame de %v ajoute avec succes\n", name)
 			continue
 		case 2:
