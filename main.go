@@ -16,22 +16,21 @@ type esame struct {
 
 var libretto []esame
 
-func makeLode(e int) bool { return e > 30}
+func makeLode(e int) bool { return e > 30 }
 
 func addExam(nom string, cfu, note int) esame {
 	lode := makeLode(note)
 	return esame{Nome: nom, Cfu: cfu, Note: note, Lode: lode}
 }
 
-
-
 func main() {
 	fmt.Println("Libretto")
+	scanner := bufio.NewScanner(os.Stdin)
+
 	for {
 		// choix du menu
 		fmt.Println("Menu: 1 ajouter · 2 afficher · 3 classement · 4 statistiques · 0 quitter")
 		fmt.Printf("Entrer votre choizx: ")
-		scanner := bufio.NewScanner(os.Stdin)
 		scanner.Scan()
 		choice, err := strconv.Atoi(scanner.Text())
 		if err != nil || choice < 0 || choice > 4 {
