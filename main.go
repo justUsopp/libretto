@@ -82,7 +82,7 @@ func main() {
 					os.Exit(0)
 				}
 				note, err = strconv.Atoi(result)
-				if err != nil || note >= 30 {
+				if err != nil || note > 30 {
 					fmt.Println("il faut un entier entre 18-30")
 					continue
 				} else {
