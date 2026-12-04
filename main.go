@@ -32,7 +32,7 @@ func addExam(nom string, cfu, note int) esame {
 	return esame{Nome: nom, Cfu: cfu, Note: note, Lode: lode}
 }
 
-func convtext(scanner *bufio.Scanner, v *int, texte, texteError string, min, max int){
+func convtext(scanner *bufio.Scanner, v *int, texte, texteError string, minimo, massimo int){
 	for {
 				result, err := input(scanner, texte)
 				if err != nil {
@@ -40,7 +40,7 @@ func convtext(scanner *bufio.Scanner, v *int, texte, texteError string, min, max
 					os.Exit(0)
 				}
 				*v, err = strconv.Atoi(result)
-				if err != nil || !(*v >= min && *v <= min) {
+				if err != nil || !(*v >= minimo && *v <= massimo) {
 					fmt.Println(texteError)
 					continue
 				}
