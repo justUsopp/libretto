@@ -74,13 +74,14 @@ func main() {
 				continue
 			}
 			// vote
-			result, err = input(scanner, "Entrer votre note: ")
-			if err != nil {
-				fmt.Print(err)
-				os.Exit(0)
-			}
-			note, err := strconv.Atoi(result)
+			var note int
 			for {
+				result, err = input(scanner, "Entrer votre note: ")
+				if err != nil {
+					fmt.Print(err)
+					os.Exit(0)
+				}
+				note, err := strconv.Atoi(result)
 				if err != nil || note >= 30 {
 					fmt.Println("il faut un entier entre 18-30")
 					continue
