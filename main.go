@@ -38,10 +38,10 @@ func main() {
 	for {
 		// choix du menu
 		fmt.Println("Menu: 1 ajouter · 2 afficher · 3 classement · 4 statistiques · 0 quitter")
-		result, err := input(scanner, "Entrer votre choiz: ")
+		result, err := input(scanner, "Entrer votre choix: ")
 		if err != nil {
 			fmt.Print(err)
-			os.Exit(1)
+			os.Exit(0)
 		}
 		choice, err := strconv.Atoi(result)
 		if err != nil || choice < 0 || choice > 4 {
@@ -58,31 +58,35 @@ func main() {
 		case 1:
 			// nom
 			name, err := input(scanner, "Le nom de l'exam: ")
-		if err != nil {
-			fmt.Print(err)
-			os.Exit(1)
-		}
+			if err != nil {
+				fmt.Print(err)
+				os.Exit(0)
+			}
 			// cfu
 			result, err := input(scanner, "Combien de CFU (1-30)")
-		if err != nil {
-			fmt.Print(err)
-			os.Exit(1)
-		}
+			if err != nil {
+				fmt.Print(err)
+				os.Exit(0)
+			}
 			cfu, err := strconv.Atoi(result)
 			if err != nil || cfu < 0 || cfu > 30 {
 				fmt.Println("CFU invalide reasseye!")
 				continue
 			}
 			// vote
-			result, err = input(scanner, "Entrer votre choiz: ")
-		if err != nil {
-			fmt.Print(err)
-			os.Exit(1)
-		}
+			result, err = input(scanner, "Entrer votre note: ")
+			if err != nil {
+				fmt.Print(err)
+				os.Exit(0)
+			}
 			note, err := strconv.Atoi(result)
-			if err != nil || note >= 30 {
-				fmt.Println("note invalide reasseye!")
-				continue
+			for {
+				if err != nil || note >= 30 {
+					fmt.Println("il faut un entier entre 18-30")
+					continue
+				} else {
+					break
+				}
 			}
 			// validation de l'exame
 			if note >= 18 {
