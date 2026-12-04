@@ -32,6 +32,22 @@ func addExam(nom string, cfu, note int) esame {
 	return esame{Nome: nom, Cfu: cfu, Note: note, Lode: lode}
 }
 
+func convtext(scanner *bufio.Scanner, v *int, texte, texteError string){
+	for {
+				result, err := input(scanner, texte)
+				if err != nil {
+					fmt.Print(err)
+					os.Exit(0)
+				}
+				*v, err = strconv.Atoi(result)
+				if err != nil || !(*v >= 1 && *v <= 30) {
+					fmt.Println(texteError)
+					continue
+				}
+				break
+	}
+}
+
 func main() {
 	fmt.Println("Libretto")
 	scanner := bufio.NewScanner(os.Stdin)
@@ -64,34 +80,10 @@ func main() {
 			}
 			// cfu
 			var cfu int
-			for {
-				result, err = input(scanner, "Entrer votre cfu: ")
-				if err != nil {
-					fmt.Print(err)
-					os.Exit(0)
-				}
-				cfu, err = strconv.Atoi(result)
-				if err != nil || !(cfu >= 1 && cfu <= 30) {
-					fmt.Println("Il faut un entier entre 1 et 30")
-					continue
-				}
-				break
-			}
+			convtext(scanner, &cfu, "Entrer votre cfu: ", "Il faut un entier entre 1 et 30")
 			// vote
 			var note int
-			for {
-				result, err = input(scanner, "Entrer votre note: ")
-				if err != nil {
-					fmt.Print(err)
-					os.Exit(0)
-				}
-				note, err = strconv.Atoi(result)
-				if err != nil || !(note >= 18 && note <= 30) {
-					fmt.Println("il faut un entier entre 18-30")
-					continue
-				}
-				break
-			}
+			convtext(scanner, &note, "Entrer votre note: ","il faut un entier entre 18-30")
 			// validation de l'exame
 			libretto = append(libretto, addExam(name, cfu, note))
 			fmt.Printf("Exame de %v ajoute avec succes\n", name)
