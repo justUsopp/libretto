@@ -82,7 +82,7 @@ func main() {
 					os.Exit(0)
 				}
 				note, err = strconv.Atoi(result)
-				if err != nil || note > 30 {
+				if err != nil || ( note >= 18 && note > 30) {
 					fmt.Println("il faut un entier entre 18-30")
 					continue
 				} else {
@@ -90,12 +90,8 @@ func main() {
 				}
 			}
 			// validation de l'exame
-			if note >= 18 {
 				libretto = append(libretto, addExam(name, cfu, note))
 				fmt.Printf("Exame de %v ajoute avec succes\n", name)
-			} else {
-				fmt.Println("Vote trop bas l'exam n'a pas ete accepter")
-			}
 			continue
 		case 2:
 			for i, e := range libretto {
