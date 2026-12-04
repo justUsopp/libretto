@@ -87,16 +87,20 @@ func main() {
 			// validation de l'exame
 			var lode bool
 			if askLode(note) {
+			boucle:
 				for {
-					fmt.Print("Lode? oui/non")
-					scanner.Scan()
-					switch strings.ToUpper(scanner.Text()) {
+					result, err := input(scanner, "Lode? oui/non")
+					if err != nil {
+						fmt.Println(err)
+						os.Exit(0)
+					}
+					switch strings.ToUpper(result) {
 					case "OUI":
 						lode = true
-						break
+						break boucle
 					case "NON":
 						lode = false
-						break
+						break boucle
 					default:
 						fmt.Println("Repons par oui ou par non")
 					}
