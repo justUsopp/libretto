@@ -16,13 +16,13 @@ type esame struct {
 
 var libretto []esame
 
-func input(scanner *bufio.Scanner, texte string) string {
+func input(scanner *bufio.Scanner, texte string) (string, error) {
 	fmt.Print(texte)
 	if !scanner.Scan() {
-		fmt.Print("aucun donnee n'a ete ajouter reesseyer")
-		os.Exit(1)
+		err := fmt.Errorf("aucun donnee n'a ete ajouter reesseyer")
+		return "", err
 	}
-	return scanner.Text()
+	return scanner.Text(), nil
 }
 
 func makeLode(e int) bool { return e > 30 }
@@ -43,7 +43,12 @@ func main() {
 			fmt.Print("aucun donnee n'a ete ajouter reesseyer")
 			return
 		}
-		choice, err := strconv.Atoi(scanner.Text())
+		result, err := input(scanner, "Entrer votre choizx: ")
+		if err != nil {
+			fmt.Print(err)
+			os.Exit(1)
+		}
+		choice, err := strconv.Atoi(result)
 		if err != nil || choice < 0 || choice > 4 {
 			fmt.Println("choice invalide reassaye")
 			continue
