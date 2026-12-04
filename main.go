@@ -26,12 +26,14 @@ func addExam(nom string, cfu, note int) esame {
 func main() {
 	fmt.Println("Libretto")
 	scanner := bufio.NewScanner(os.Stdin)
-
 	for {
 		// choix du menu
 		fmt.Println("Menu: 1 ajouter · 2 afficher · 3 classement · 4 statistiques · 0 quitter")
 		fmt.Printf("Entrer votre choizx: ")
-		scanner.Scan()
+		if !scanner.Scan(){
+			fmt.Print("aucun donnee n'a ete ajouter reesseyer")
+			continue
+		}
 		choice, err := strconv.Atoi(scanner.Text())
 		if err != nil || choice < 0 || choice > 4 {
 			fmt.Println("choice invalide reassaye")
